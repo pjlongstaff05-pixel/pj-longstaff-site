@@ -1,66 +1,201 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PJ Longstaff — Contact</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PJ Longstaff — Automation, Chatbots & Web Development</title>
+  <meta name="description" content="Automated WhatsApp chatbots, clean mobile-ready websites, and custom workflow software built in the UK." />
+  <meta property="og:title" content="PJ Longstaff — Automation, Chatbots & Web Development" />
+  <meta property="og:description" content="Practical automation, WhatsApp chatbots, websites, and custom workflow tools built to save you time." />
+  <meta property="og:url" content="https://pjlongstaff05-pixel.github.io/pj-longstaff-site/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2322c55e'/><text x='50' y='67' font-family='sans-serif' font-size='48' font-weight='700' text-anchor='middle' fill='%23052e16'>PJ</text></svg>" />
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #22c55e;
-      --accent-hover: #16a34a;
-    }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
+      background: #0d1520;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
     }
     .card {
-      width: 100%;
+      background: #1a2433;
+      border-radius: 18px;
+      padding: 28px 22px;
       max-width: 460px;
-      background: var(--card);
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      width: 100%;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      height: fit-content;
     }
-    h1 { margin: 0 0 8px; font-size: 1.75rem; }
-    p { margin: 0 0 20px; color: var(--muted); line-height: 1.5; }
-    .btn {
+    .badge {
       display: inline-block;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.85rem; margin-bottom: 8px; }
+    .intro {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin: 22px 0 10px;
+      font-weight: 600;
+    }
+    .service-grid { display: grid; gap: 10px; }
+    .service-box {
+      background: #131c29;
+      border: 1px solid #263346;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .service-box strong { display: block; font-size: 0.95rem; margin-bottom: 3px; color: #f8fafc; }
+    .service-box span { color: #cbd5e1; font-size: 0.86rem; line-height: 1.4; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .step {
+      background: #131c29;
+      border: 1px solid #263346;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+    .step b { display: block; color: #4ade80; font-size: 0.9rem; margin-bottom: 2px; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      text-decoration: none;
+      background: #131c29;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      padding: 7px 11px;
+      border-radius: 999px;
+    }
+    .chip:hover { border-color: #22c55e; color: #4ade80; }
+
+    .btn {
+      display: block;
       width: 100%;
       text-align: center;
       text-decoration: none;
-      background: var(--accent);
-      color: #052e16;
-      font-weight: 700;
-      padding: 14px 18px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 16px;
       border-radius: 10px;
+      margin-bottom: 10px;
+      transition: opacity 0.15s ease;
     }
-    .btn:hover { background: var(--accent-hover); }
-    .meta {
-      margin-top: 20px;
-      font-size: 0.9rem;
-      color: var(--muted);
+    .btn:hover { opacity: 0.92; }
+    .btn-whatsapp { background: #22c55e; color: #052e16; }
+    .btn-email { background: #2563eb; color: #ffffff; }
+
+    details {
+      background: #131c29;
+      border: 1px solid #263346;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
     }
+    summary { cursor: pointer; font-weight: 600; color: #e2e8f0; }
+    details p { color: #cbd5e1; margin-top: 8px; line-height: 1.45; }
+
+    .footer {
+      color: #94a3b8;
+      font-size: 0.82rem;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #263346;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .footer a { color: #60a5fa; text-decoration: none; }
   </style>
 </head>
 <body>
   <main class="card">
+    <span class="badge">UK-based · Available for projects</span>
     <h1>PJ Longstaff</h1>
-    <p>For more info or direct enquiries, send a message on WhatsApp.</p>
-    <a class="btn" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27d%20like%20more%20info." target="_blank" rel="noopener noreferrer">
+    <p class="intro">
+      Practical automation and digital tools built to save you time. Message on WhatsApp or send an email for a quick chat and quote.
+    </p>
+
+    <div class="section-title">What I Build</div>
+    <div class="service-grid">
+      <div class="service-box">
+        <strong>Automated Chatbots</strong>
+        <span>WhatsApp &amp; multi-platform auto-replies, FAQs, booking flows, and lead capture.</span>
+      </div>
+      <div class="service-box">
+        <strong>Website Building</strong>
+        <span>Clean, fast, mobile-ready landing pages, portfolios, and local business sites.</span>
+      </div>
+      <div class="service-box">
+        <strong>Custom Workflow Programs</strong>
+        <span>Tailored scripts and tools to connect your apps, sync data, and cut manual work.</span>
+      </div>
+    </div>
+
+    <div class="section-title">How It Works</div>
+    <div class="steps">
+      <div class="step"><b>1. Chat</b>Send what you need</div>
+      <div class="step"><b>2. Quote</b>Clear scope &amp; price</div>
+      <div class="step"><b>3. Build</b>Test &amp; hand over</div>
+    </div>
+
+    <div class="section-title">Quick Quote on WhatsApp</div>
+    <div class="chips">
+      <a class="chip" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20interested%20in%20an%20automated%20chatbot." target="_blank" rel="noopener">Chatbot Quote ↗</a>
+      <a class="chip" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20interested%20in%20a%20new%20website." target="_blank" rel="noopener">Website Quote ↗</a>
+      <a class="chip" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20interested%20in%20a%20custom%20workflow%20program." target="_blank" rel="noopener">Workflow Quote ↗</a>
+    </div>
+
+    <a class="btn btn-whatsapp" href="https://wa.me/447871472869" target="_blank" rel="noopener">
       Message on WhatsApp (+44 7871 472869)
     </a>
-    <div class="meta">Contact: PJ Longstaff</div>
+    <a class="btn btn-email" href="mailto:pjlongstaff05@gmail.com">
+      Email: pjlongstaff05@gmail.com
+    </a>
+
+    <div class="section-title">FAQ</div>
+    <details>
+      <summary>How fast do you reply?</summary>
+      <p>Usually within 24 hours on WhatsApp or email.</p>
+    </details>
+    <details>
+      <summary>Do I own the website or code?</summary>
+      <p>Yes — once finished and paid, the site and custom code are handed over to you.</p>
+    </details>
+
+    <p class="footer">
+      Newton Aycliffe, UK &amp; Remote<br />
+      <a href="https://github.com/pjlongstaff05-pixel" target="_blank" rel="noopener">GitHub (@pjlongstaff05-pixel)</a>
+    </p>
   </main>
 </body>
 </html>
