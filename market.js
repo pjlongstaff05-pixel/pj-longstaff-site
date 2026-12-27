@@ -21,6 +21,6 @@
   const credit = make("a", "back", "Track all markets on TradingView");
   credit.href = "https:" + "//www.tradingview.com/";
   box.append(make("div", "tradingview-widget-container__widget"), script);
-  card.append(make("p", "note", "Live market chart by TradingView. Tap the symbol to change it."), box, credit);
+  card.append(make("p", "note", "Market chart by TradingView, may be delayed. Tap the symbol to change it."), box, credit);
   document.querySelector("header").after(card);
 })();
