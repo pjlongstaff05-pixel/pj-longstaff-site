@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PJL — Booking &amp; Mini-CRM Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    body { background: #0d1520; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; display: flex; justify-content: center; padding: 20px 12px 40px; }
+    .wrap { max-width: 680px; width: 100%; display: grid; gap: 14px; height: fit-content; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .back { color: #4ade80; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+    .badge { background: rgba(34,197,94,.14); color: #4ade80; font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .card { background: #1a2433; border-radius: 18px; padding: 20px; box-shadow: 0 14px 36px rgba(0,0,0,.38); }
+    h1 { font-size: 1.35rem; margin-bottom: 4px; }
+    .sub { color: #cbd5e1; font-size: 0.88rem; line-height: 1.45; margin-bottom: 14px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .full { grid-column: 1 / -1; }
+    @media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
+    input, select { width: 100%; background: #131c29; border: 1px solid #334155; color: #f8fafc; border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; }
+    .btn { background: #22c55e; color: #052e16; border: 0; border-radius: 10px; padding: 11px 14px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+    .btn-secondary { background: #131c29; color: #e2e8f0; border: 1px solid #334155; border-radius: 10px; padding: 9px 12px; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill { background: #131c29; border: 1px solid #334155; color: #cbd5e1; border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; cursor: pointer; }
+    .pill.active { border-color: #22c55e; color: #4ade80; background: rgba(34,197,94,.12); }
+    .list { display: grid; gap: 10px; }
+    .item { background: #131c29; border: 1px solid #263346; border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; }
+    .item-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .status { font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .Pending { background: rgba(250,204,21,.15); color: #fde047; }
+    .Confirmed { background: rgba(59,130,246,.16); color: #93c5fd; }
+    .Done { background: rgba(34,197,94,.16); color: #4ade80; }
+    .meta { color: #94a3b8; font-size: 0.82rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .mini { background: #1a2433; border: 1px solid #334155; color: #e2e8f0; border-radius: 8px; padding: 5px 9px; font-size: 0.76rem; cursor: pointer; }
+    .mini.danger { color: #fca5a5; border-color: rgba(248,113,113,.35); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back" href="index.html">← Back to PJL Portfolio</a>
+      <span class="badge">CRUD Demo · LocalStorage + CSV</span>
+    </div>
+    <section class="card">
+      <h1>Client Booking &amp; Mini-CRM</h1>
+      <p class="sub">Add bookings, filter by status, update progress, and export CSV. Data saves locally in your browser.</p>
+      <form class="form-grid" id="bookingForm">
+        <input id="client" type="text" placeholder="Client or business name" required />
+        <input id="service" type="text" placeholder="Service (e.g. Chatbot setup)" required />
+        <input id="date" type="date" required />
+        <select id="status">
+          <option value="Pending">Pending</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Done">Done</option>
+        </select>
+        <input class="full" id="notes" type="text" placeholder="Optional notes or budget" />
+        <button class="btn full" type="submit">Add Booking</button>
+      </form>
+    </section>
+    <section class="card">
+      <div class="toolbar">
+        <div class="filters" id="filters">
+          <button class="pill active" type="button" data-filter="All">All</button>
+          <button class="pill" type="button" data-filter="Pending">Pending</button>
+          <button class="pill" type="button" data-filter="Confirmed">Confirmed</button>
+          <button class="pill" type="button" data-filter="Done">Done</button>
+        </div>
+        <div class="filters">
+          <button class="btn-secondary" type="button" id="exportCsv">Export CSV</button>
+          <button class="btn-secondary" type="button" id="resetDemo">Reset Sample</button>
+        </div>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+  <script>
+    const KEY = "pjl_bookings_v1";
+    const seed = [
+      { id: 1, client: "Northgate Dental", service: "WhatsApp FAQ Bot", date: "2026-12-29", status: "Confirmed", notes: "Booking link + hours" },
+      { id: 2, client: "Aycliffe Roasters", service: "Landing Page", date: "2027-01-04", status: "Pending", notes: "Mobile menu focus" }
+    ];
+    let filter = "All";
+    let items = JSON.parse(localStorage.getItem(KEY) || "null") || seed.slice();
+
+    const save = () => localStorage.setItem(KEY, JSON.stringify(items));
+    const cycle = { Pending: "Confirmed", Confirmed: "Done", Done: "Pending" };
+
+    function render() {
+      const list = document.getElementById("list");
+      const rows = filter === "All" ? items : items.filter(x => x.status === filter);
+      if (!rows.length) {
+        list.innerHTML = `<div class="item"><span class="meta">No bookings in ${filter}.</span></div>`;
+        return;
+      }
+      list.innerHTML = rows.map(x => `
+        <article class="item">
+          <div class="item-top">
+            <strong>${escapeHtml(x.client)} — ${escapeHtml(x.service)}</strong>
+            <span class="status ${x.status}">${x.status}</span>
+          </div>
+          <div class="meta">${x.date}${x.notes ? " · " + escapeHtml(x.notes) : ""}</div>
+          <div class="actions">
+            <button class="mini" type="button" onclick="toggleStatus(${x.id})">Next Status</button>
+            <button class="mini danger" type="button" onclick="removeItem(${x.id})">Delete</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    window.toggleStatus = id => {
+      items = items.map(x => x.id === id ? { ...x, status: cycle[x.status] } : x);
+      save(); render();
+    };
+
+    window.removeItem = id => {
+      items = items.filter(x => x.id !== id);
+      save(); render();
+    };
+
+    document.getElementById("bookingForm").addEventListener("submit", e => {
+      e.preventDefault();
+      items.unshift({
+        id: Date.now(),
+        client: document.getElementById("client").value.trim(),
+        service: document.getElementById("service").value.trim(),
+        date: document.getElementById("date").value,
+        status: document.getElementById("status").value,
+        notes: document.getElementById("notes").value.trim()
+      });
+      save(); render(); e.target.reset();
+    });
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    document.getElementById("exportCsv").addEventListener("click", () => {
+      const csv = ["Client,Service,Date,Status,Notes", ...items.map(x => [x.client,x.service,x.date,x.status,x.notes].map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "pjl-bookings.csv";
+      a.click();
+    });
+
+    document.getElementById("resetDemo").addEventListener("click", () => {
+      items = seed.slice();
+      save(); render();
+    });
+
+    document.getElementById("date").valueAsDate = new Date();
+    render();
+  </script>
+</body>
+</html>
