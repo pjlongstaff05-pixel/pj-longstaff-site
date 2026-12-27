@@ -1,5 +1,5 @@
 (async () => {
-  const api = "https:" + "//api.github.com/repos/pjlongstaff05-pixel/Agent/actions/workflows/issue-triage.yml/runs?per_page=8";
+  const api = "https:" + "//api.github.com/repos/pjlongstaff05-pixel/Agent/actions/workflows/issue-triage.yml/runs?per_page=8&status=success";
   const make = (tag, cls, text) => {
     const el = document.createElement(tag);
     el.className = cls;
@@ -15,7 +15,7 @@
     const res = await fetch(api);
     if (!res.ok) throw new Error("GitHub returned " + res.status);
     const runs = (await res.json()).workflow_runs;
-    note.textContent = runs.length ? "Real runs from GitHub Actions. The simulator below is a demo." : "No runs yet.";
+    note.textContent = runs.length ? "Recent successful runs from GitHub Actions. The simulator below is a demo." : "No runs yet.";
     for (const run of runs) {
       const row = make("div", "entry", "");
       const link = make("a", "", "Run " + run.run_number);
