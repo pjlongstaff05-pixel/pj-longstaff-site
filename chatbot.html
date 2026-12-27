@@ -3,26 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PJL — WhatsApp Chatbot &amp; Lead-Capture Demo</title>
+  <title>PJL — WhatsApp Chatbot &amp; Live Agent Demo</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
     body { background: #0d1520; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; display: flex; justify-content: center; padding: 20px 12px 40px; }
-    .wrap { max-width: 620px; width: 100%; display: grid; gap: 14px; height: fit-content; }
+    .wrap { max-width: 640px; width: 100%; display: grid; gap: 14px; height: fit-content; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .back { color: #4ade80; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
     .badge { background: rgba(34,197,94,.14); color: #4ade80; font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
     .card { background: #1a2433; border-radius: 18px; padding: 20px; box-shadow: 0 14px 36px rgba(0,0,0,.38); }
-    h1 { font-size: 1.35rem; margin-bottom: 4px; }
-    .sub { color: #cbd5e1; font-size: 0.88rem; line-height: 1.45; margin-bottom: 14px; }
+    .head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    h1 { font-size: 1.35rem; }
+    .mode-switch { display: flex; gap: 6px; background: #0d1520; padding: 4px; border-radius: 999px; border: 1px solid #263346; }
+    .mode-btn { background: transparent; color: #94a3b8; border: 0; border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .mode-btn.active { background: #22c55e; color: #052e16; }
+    .sub { color: #cbd5e1; font-size: 0.88rem; line-height: 1.45; margin-bottom: 12px; }
+    .status-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #131c29; border: 1px solid #263346; border-radius: 10px; padding: 8px 12px; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 12px; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-right: 6px; }
     .chat-box { background: #0d1520; border: 1px solid #263346; border-radius: 14px; padding: 14px; display: grid; gap: 10px; max-height: 360px; overflow-y: auto; }
-    .msg { max-width: 85%; padding: 10px 12px; border-radius: 12px; font-size: 0.88rem; line-height: 1.42; overflow-wrap: anywhere; }
+    .msg { max-width: 86%; padding: 10px 12px; border-radius: 12px; font-size: 0.88rem; line-height: 1.42; overflow-wrap: anywhere; }
     .bot { background: #131c29; border: 1px solid #263346; justify-self: start; }
+    .agent { background: rgba(37,99,235,.22); border: 1px solid rgba(96,165,250,.45); color: #eff6ff; justify-self: start; }
     .user { background: #22c55e; color: #052e16; font-weight: 600; justify-self: end; }
-    .quick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .qbtn { background: #131c29; border: 1px solid #334155; color: #e2e8f0; border-radius: 999px; padding: 7px 12px; font-size: 0.8rem; cursor: pointer; }
+    .who { display: block; font-size: 0.7rem; opacity: 0.75; margin-bottom: 3px; font-weight: 700; }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .qbtn { background: #131c29; border: 1px solid #334155; color: #e2e8f0; border-radius: 999px; padding: 7px 11px; font-size: 0.79rem; cursor: pointer; }
     .qbtn:hover { border-color: #22c55e; color: #4ade80; }
+    .canned-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.07em; color: #94a3b8; margin-top: 12px; font-weight: 700; }
     .composer { display: flex; gap: 8px; margin-top: 12px; }
-    input { flex: 1; background: #131c29; border: 1px solid #334155; color: #f8fafc; border-radius: 10px; padding: 11px 12px; font-size: 0.9rem; }
+    input { flex: 1; background: #131c29; border: 1px solid #334155; color: #f8fafc; border-radius: 10px; padding: 11px 36px 11px 12px; font-size: 0.9rem; }
     .send { background: #22c55e; color: #052e16; border: 0; border-radius: 10px; padding: 0 16px; font-weight: 700; cursor: pointer; }
     .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 540px) { .meta-grid { grid-template-columns: 1fr; } }
@@ -31,26 +40,44 @@
     pre { font-size: 0.76rem; color: #93c5fd; white-space: pre-wrap; word-break: break-word; line-height: 1.4; }
     .lead-row { font-size: 0.84rem; color: #cbd5e1; padding: 6px 0; border-bottom: 1px solid #263346; }
     .lead-row:last-child { border-bottom: 0; }
+    .wa-link { color: #4ade80; text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <div class="topbar">
       <a class="back" href="index.html">← Back to PJL Portfolio</a>
-      <span class="badge">Interactive Demo · Simulated Webhook</span>
+      <span class="badge">Bot + Live Agent Handover</span>
     </div>
     <section class="card">
-      <h1>WhatsApp Automation &amp; Lead Bot</h1>
-      <p class="sub">Test how an automated reply flow qualifies enquiries, answers FAQs, and emits a structured webhook payload.</p>
+      <div class="head-row">
+        <h1>WhatsApp Automation &amp; Live Desk</h1>
+        <div class="mode-switch" role="tablist" aria-label="Chat mode">
+          <button class="mode-btn active" id="modeBot" type="button">Bot Flow</button>
+          <button class="mode-btn" id="modeAgent" type="button">Live Agent</button>
+        </div>
+      </div>
+      <p class="sub">Test automated FAQ routing, switch to Live Agent mode to send canned or custom replies, and inspect the webhook log.</p>
+      <div class="status-bar">
+        <div id="statusText"><span class="dot"></span>Bot active · Ready for instant handoff</div>
+        <a class="wa-link" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%20tested%20your%20live%20chat%20demo." target="_blank" rel="noopener">Real WhatsApp ↗</a>
+      </div>
       <div class="chat-box" id="chat" aria-live="polite"></div>
-      <div class="quick-row">
+      <div class="quick-row" id="botQuick">
         <button class="qbtn" type="button" data-msg="Website quote">Website quote</button>
         <button class="qbtn" type="button" data-msg="WhatsApp chatbot">WhatsApp chatbot</button>
         <button class="qbtn" type="button" data-msg="Turnaround & pricing">Turnaround &amp; pricing</button>
+        <button class="qbtn" type="button" id="handoffBtn">Request Live Agent</button>
         <button class="qbtn" type="button" id="resetBtn">Reset</button>
       </div>
+      <div class="canned-label">Saved Agent Replies (Tap to send as PJ)</div>
+      <div class="quick-row" id="cannedRow">
+        <button class="qbtn" type="button" data-canned="Hi, PJ here — I've got your enquiry. What's your target launch date?">Ask launch date</button>
+        <button class="qbtn" type="button" data-canned="We can scope this as a fixed-price build with full code handover. Want a quick quote?">Fixed-price scope</button>
+        <button class="qbtn" type="button" data-canned="Let's continue on WhatsApp (+44 7871 472869) so I can share a tailored mockup.">Move to WhatsApp</button>
+      </div>
       <form class="composer" id="form">
-        <input id="input" type="text" placeholder="Type a message or email to capture a lead..." autocomplete="off" />
+        <input id="input" type="text" placeholder="Type message or email..." autocomplete="off" />
         <button class="send" type="submit">Send</button>
       </form>
     </section>
@@ -71,14 +98,46 @@
     const input = document.getElementById("input");
     const leadsEl = document.getElementById("leads");
     const payloadEl = document.getElementById("payload");
+    const statusText = document.getElementById("statusText");
+    const modeBotBtn = document.getElementById("modeBot");
+    const modeAgentBtn = document.getElementById("modeAgent");
     const leads = [];
+    let mode = "bot";
 
-    function addMsg(text, who) {
+    function addMsg(text, who, label) {
       const div = document.createElement("div");
       div.className = "msg " + who;
-      div.textContent = text;
+      div.innerHTML = (label ? `<span class="who">${label}</span>` : "") + escapeHtml(text);
       chat.appendChild(div);
       chat.scrollTop = chat.scrollHeight;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function setMode(next) {
+      mode = next;
+      modeBotBtn.classList.toggle("active", mode === "bot");
+      modeAgentBtn.classList.toggle("active", mode === "agent");
+      if (mode === "agent") {
+        statusText.innerHTML = '<span class="dot"></span>Live Agent mode · Replies post as PJ (Agent)';
+        input.placeholder = "Type agent reply to visitor...";
+      } else {
+        statusText.innerHTML = '<span class="dot"></span>Bot active · Ready for instant handoff';
+        input.placeholder = "Type message or email...";
+      }
+    }
+
+    function emitPayload(eventType, extra) {
+      payloadEl.textContent = JSON.stringify({
+        channel: "whatsapp_sim",
+        mode,
+        event: eventType,
+        leads_count: leads.length,
+        timestamp: new Date().toISOString(),
+        ...extra
+      }, null, 2);
     }
 
     function replyFor(msg) {
@@ -90,48 +149,78 @@
       if (emailMatch) {
         intent = "lead_captured";
         leads.unshift({ contact: emailMatch[0], note: msg, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
-        leadsEl.innerHTML = leads.map(l => `<div class="lead-row"><b>${l.contact}</b> · ${l.time}<br>${l.note}</div>`).join("");
+        leadsEl.innerHTML = leads.map(l => `<div class="lead-row"><b>${escapeHtml(l.contact)}</b> · ${l.time}<br>${escapeHtml(l.note)}</div>`).join("");
         reply = `Logged ${emailMatch[0]} into the lead queue. PJ typically replies within 24 hours.`;
       } else if (lower.includes("website") || lower.includes("quote")) {
         intent = "website_quote";
         reply = "Landing pages and portfolios usually ship fast on static or full-stack setups. Drop your email here to log a quote request.";
       } else if (lower.includes("chatbot") || lower.includes("whatsapp")) {
         intent = "chatbot_flow";
-        reply = "I handle FAQ routing, booking prompts, and CRM/webhook handoffs. Try typing a sample email to see lead capture.";
+        reply = "I handle FAQ routing, booking prompts, and CRM/webhook handoffs. Try typing a sample email or tap Request Live Agent.";
       } else if (lower.includes("turnaround") || lower.includes("pricing") || lower.includes("price")) {
         intent = "pricing_faq";
         reply = "Fixed-scope quotes after a quick chat, full code handover on completion, and replies within 24 hours.";
       }
 
-      payloadEl.textContent = JSON.stringify({
-        channel: "whatsapp_sim",
-        intent,
-        message: msg,
-        leads_count: leads.length,
-        timestamp: new Date().toISOString()
-      }, null, 2);
+      emitPayload(intent, { message: msg });
+      const typing = document.createElement("div");
+      typing.className = "msg bot";
+      typing.textContent = "Bot is typing...";
+      chat.appendChild(typing);
+      chat.scrollTop = chat.scrollHeight;
 
-      setTimeout(() => addMsg(reply, "bot"), 220);
+      setTimeout(() => {
+        typing.remove();
+        addMsg(reply, "bot", "Auto-Bot");
+      }, 320);
+    }
+
+    function sendAgentReply(text) {
+      addMsg(text, "agent", "PJ · Live Agent");
+      emitPayload("agent_reply", { reply: text });
     }
 
     function initChat() {
       chat.innerHTML = "";
-      addMsg("Hi! I'm PJL's automated assistant. Tap a quick option below or type an email to test lead capture.", "bot");
+      setMode("bot");
+      addMsg("Hi! I'm PJL's automated assistant. Tap a quick option, request a live agent, or switch to Live Agent mode to test saved replies.", "bot", "Auto-Bot");
     }
+
+    modeBotBtn.addEventListener("click", () => setMode("bot"));
+    modeAgentBtn.addEventListener("click", () => setMode("agent"));
+
+    document.getElementById("handoffBtn").addEventListener("click", () => {
+      addMsg("Can I speak to a human please?", "user", "Visitor");
+      setMode("agent");
+      emitPayload("human_handoff_requested", {});
+      setTimeout(() => sendAgentReply("Handover complete — you're connected with PJ. How can I help?"), 280);
+    });
+
+    document.querySelectorAll("[data-canned]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setMode("agent");
+        sendAgentReply(btn.dataset.canned);
+      });
+    });
 
     form.addEventListener("submit", e => {
       e.preventDefault();
       const val = input.value.trim();
       if (!val) return;
-      addMsg(val, "user");
       input.value = "";
-      replyFor(val);
+      if (mode === "agent") {
+        sendAgentReply(val);
+      } else {
+        addMsg(val, "user", "Visitor");
+        replyFor(val);
+      }
     });
 
     document.querySelectorAll("[data-msg]").forEach(btn => {
       btn.addEventListener("click", () => {
         const val = btn.dataset.msg;
-        addMsg(val, "user");
+        setMode("bot");
+        addMsg(val, "user", "Visitor");
         replyFor(val);
       });
     });
