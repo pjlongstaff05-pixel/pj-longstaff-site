@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PJL — Workflow Automation Rule Runner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    body { background: #0d1520; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; display: flex; justify-content: center; padding: 20px 12px 40px; }
+    .wrap { max-width: 680px; width: 100%; display: grid; gap: 14px; height: fit-content; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .back { color: #4ade80; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+    .badge { background: rgba(34,197,94,.14); color: #4ade80; font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .card { background: #1a2433; border-radius: 18px; padding: 20px; box-shadow: 0 14px 36px rgba(0,0,0,.38); }
+    h1 { font-size: 1.35rem; margin-bottom: 4px; }
+    .sub { color: #cbd5e1; font-size: 0.88rem; line-height: 1.45; margin-bottom: 14px; }
+    .event-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .btn { background: #22c55e; color: #052e16; border: 0; border-radius: 10px; padding: 9px 13px; font-weight: 700; cursor: pointer; font-size: 0.84rem; }
+    .btn-ghost { background: #131c29; color: #e2e8f0; border: 1px solid #334155; border-radius: 10px; padding: 9px 12px; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+    .btn-ghost:hover { border-color: #22c55e; color: #4ade80; }
+    .rules { display: grid; gap: 10px; margin-top: 10px; }
+    .rule { background: #131c29; border: 1px solid #263346; border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pipeline { font-size: 0.86rem; color: #e2e8f0; line-height: 1.45; overflow-wrap: anywhere; }
+    .pipeline span { color: #4ade80; font-weight: 600; }
+    .toggle { background: #1a2433; border: 1px solid #334155; color: #94a3b8; border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .toggle.on { background: rgba(34,197,94,.16); border-color: #22c55e; color: #4ade80; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px; margin-top: 12px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    input, select { background: #131c29; border: 1px solid #334155; color: #f8fafc; border-radius: 10px; padding: 9px 11px; font-size: 0.86rem; width: 100%; }
+    .log { background: #0d1520; border: 1px solid #263346; border-radius: 12px; padding: 12px; display: grid; gap: 8px; max-height: 260px; overflow-y: auto; }
+    .entry { font-size: 0.82rem; color: #cbd5e1; border-bottom: 1px solid #1e293b; padding-bottom: 6px; overflow-wrap: anywhere; }
+    .entry:last-child { border-bottom: 0; padding-bottom: 0; }
+    .ok { color: #4ade80; font-weight: 700; }
+    .skip { color: #94a3b8; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back" href="index.html">← Back to PJL Portfolio</a>
+      <span class="badge">Automation Demo · Rule Engine</span>
+    </div>
+    <section class="card">
+      <h1>Workflow Automation Rule Runner</h1>
+      <p class="sub">Trigger → Filter → Action simulator. Fire a test event to see which active rules match and execute.</p>
+      <div class="event-bar">
+        <button class="btn" type="button" data-event="whatsapp_message|Urgent quote needed for landing page">Fire: WhatsApp Quote</button>
+        <button class="btn-ghost" type="button" data-event="form_submit|New booking request from local cafe">Fire: Booking Form</button>
+        <button class="btn-ghost" type="button" data-event="webhook_alert|Stock watchlist threshold hit">Fire: Market Alert</button>
+        <button class="btn-ghost" type="button" id="clearLog">Clear Log</button>
+      </div>
+      <div class="rules" id="rules"></div>
+      <form class="form-row" id="addRule">
+        <select id="trigger">
+          <option value="whatsapp_message">Trigger: WhatsApp</option>
+          <option value="form_submit">Trigger: Web Form</option>
+          <option value="webhook_alert">Trigger: Webhook</option>
+        </select>
+        <input id="keyword" type="text" placeholder="Filter keyword (e.g. quote)" required />
+        <input id="action" type="text" placeholder="Action (e.g. Send auto-reply)" required />
+        <button class="btn" type="submit">Add Rule</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2 style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:10px;">Execution Log</h2>
+      <div class="log" id="log"><div class="entry skip">No events fired yet. Tap a sample trigger above.</div></div>
+    </section>
+  </main>
+  <script>
+    let rules = [
+      { id: 1, trigger: "whatsapp_message", keyword: "quote", action: "Reply with pricing tier + log lead to CRM", enabled: true },
+      { id: 2, trigger: "form_submit", keyword: "booking", action: "Send calendar link + notify PJ", enabled: true },
+      { id: 3, trigger: "webhook_alert", keyword: "stock", action: "Format summary + post digest", enabled: false }
+    ];
+
+    const rulesEl = document.getElementById("rules");
+    const logEl = document.getElementById("log");
+    let firstLog = true;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function renderRules() {
+      rulesEl.innerHTML = rules.map(r => `
+        <div class="rule">
+          <div class="pipeline">
+            <span>${esc(r.trigger)}</span> · contains "<b>${esc(r.keyword)}</b>" → <span>${esc(r.action)}</span>
+          </div>
+          <button class="toggle ${r.enabled ? "on" : ""}" type="button" onclick="toggleRule(${r.id})">
+            ${r.enabled ? "ACTIVE" : "PAUSED"}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    window.toggleRule = id => {
+      rules = rules.map(r => r.id === id ? { ...r, enabled: !r.enabled } : r);
+      renderRules();
+    };
+
+    function runEvent(trigger, payload) {
+      if (firstLog) { logEl.innerHTML = ""; firstLog = false; }
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const lower = payload.toLowerCase();
+      const matched = rules.filter(r => r.enabled && r.trigger === trigger && lower.includes(r.keyword.toLowerCase()));
+
+      const div = document.createElement("div");
+      div.className = "entry";
+      if (!matched.length) {
+        div.innerHTML = `<span class="skip">[${time}]</span> ${esc(trigger)}: "${esc(payload)}" — <i>no active rule matched</i>`;
+      } else {
+        const actions = matched.map(m => m.action).join(" | ");
+        div.innerHTML = `<span class="ok">[${time}]</span> ${esc(trigger)}: "${esc(payload)}" → <b>${esc(actions)}</b>`;
+      }
+      logEl.prepend(div);
+    }
+
+    document.querySelectorAll("[data-event]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const [trigger, payload] = btn.dataset.event.split("|");
+        runEvent(trigger, payload);
+      });
+    });
+
+    document.getElementById("addRule").addEventListener("submit", e => {
+      e.preventDefault();
+      rules.push({
+        id: Date.now(),
+        trigger: document.getElementById("trigger").value,
+        keyword: document.getElementById("keyword").value.trim(),
+        action: document.getElementById("action").value.trim(),
+        enabled: true
+      });
+      renderRules();
+      e.target.reset();
+    });
+
+    document.getElementById("clearLog").addEventListener("click", () => {
+      logEl.innerHTML = `<div class="entry skip">Log cleared.</div>`;
+      firstLog = true;
+    });
+
+    renderRules();
+  </script>
+</body>
+</html>
