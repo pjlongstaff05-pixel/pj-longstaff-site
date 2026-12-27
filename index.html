@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PJ Longstaff — Full-Stack Web Developer &amp; Automation</title>
+  <title>PJL — PJ Longstaff · Full-Stack Web Developer &amp; Automation</title>
   <meta name="description" content="UK-based full-stack web developer and automation builder. Clean mobile-ready websites, WhatsApp chatbots, API integrations, and custom workflow software." />
-  <meta property="og:title" content="PJ Longstaff — Full-Stack Web Developer &amp; Automation" />
+  <meta property="og:title" content="PJL — PJ Longstaff · Full-Stack Web Developer &amp; Automation" />
   <meta property="og:description" content="Full-stack web development, automated WhatsApp chatbots, and custom workflow tools built in the UK." />
   <meta property="og:url" content="https://pjlongstaff05-pixel.github.io/pj-longstaff-site/" />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2322c55e'/><text x='50' y='67' font-family='sans-serif' font-size='48' font-weight='700' text-anchor='middle' fill='%23052e16'>PJ</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2322c55e'/><text x='50' y='67' font-family='sans-serif' font-size='44' font-weight='700' text-anchor='middle' fill='%23052e16'>PJL</text></svg>" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #0d1520; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; display: flex; justify-content: center; padding: 24px 16px 40px; }
-    .card { background: #1a2433; border-radius: 18px; padding: 28px 22px; max-width: 560px; width: 100%; box-shadow: 0 14px 36px rgba(0,0,0,.38); height: fit-content; }
-    .badge { display: inline-block; background: rgba(34,197,94,.14); color: #4ade80; font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
-    h1 { font-size: 1.9rem; margin-bottom: 6px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    html, body { width: 100%; overflow-x: hidden; }
+    body { background: #0d1520; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; display: flex; justify-content: center; padding: 20px 12px 40px; }
+    .card { background: #1a2433; border-radius: 18px; padding: 24px 18px; max-width: 560px; width: 100%; box-shadow: 0 14px 36px rgba(0,0,0,.38); height: fit-content; overflow-wrap: anywhere; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .brand-header { font-size: 1.95rem; font-weight: 800; letter-spacing: 0.06em; color: #f8fafc; line-height: 1; }
+    .badge { display: inline-block; background: rgba(34,197,94,.14); color: #4ade80; font-size: .76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; max-width: 100%; }
+    .name-line { font-size: 1.05rem; font-weight: 600; color: #e2e8f0; margin-bottom: 4px; }
     .subtitle { color: #4ade80; font-size: .92rem; font-weight: 600; margin-bottom: 10px; }
-    .intro { color: #cbd5e1; font-size: .95rem; line-height: 1.5; margin-bottom: 18px; }
+    .intro { color: #cbd5e1; font-size: .95rem; line-height: 1.55; margin-bottom: 14px; }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .trust-pill { background: #131c29; border: 1px solid #263346; color: #cbd5e1; font-size: .78rem; padding: 5px 10px; border-radius: 8px; }
     .hero-actions, .stack-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .section-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #94a3b8; margin: 24px 0 10px; font-weight: 600; }
     .grid { display: grid; gap: 10px; }
@@ -26,7 +31,7 @@
     .box p, .box span { color: #cbd5e1; font-size: .86rem; line-height: 1.45; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .tag { background: rgba(59,130,246,.14); color: #93c5fd; border: 1px solid rgba(59,130,246,.28); font-size: .74rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
-    .project-links { display: flex; gap: 14px; margin-top: 12px; font-size: .83rem; font-weight: 600; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: .83rem; font-weight: 600; }
     .project-links a { color: #4ade80; text-decoration: none; }
     .project-links a.secondary { color: #93c5fd; }
     .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
@@ -34,7 +39,9 @@
     .step b { display: block; color: #4ade80; font-size: .9rem; margin-bottom: 2px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip { text-decoration: none; background: #131c29; border: 1px solid #334155; color: #e2e8f0; font-size: .82rem; padding: 7px 11px; border-radius: 999px; }
-    .btn { display: block; width: 100%; text-align: center; text-decoration: none; font-weight: 600; font-size: .93rem; padding: 12px 16px; border-radius: 10px; margin-bottom: 10px; }
+    .chip:hover { border-color: #22c55e; color: #4ade80; }
+    .btn { display: block; width: 100%; text-align: center; text-decoration: none; font-weight: 600; font-size: .93rem; padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; transition: opacity .15s ease; }
+    .btn:hover { opacity: .92; }
     .btn-whatsapp { background: #22c55e; color: #052e16; }
     .btn-email { background: #2563eb; color: #fff; }
     .btn-ghost { background: #131c29; border: 1px solid #334155; color: #e2e8f0; }
@@ -43,78 +50,9 @@
     details p { color: #cbd5e1; margin-top: 8px; line-height: 1.45; }
     .footer { color: #94a3b8; font-size: .82rem; margin-top: 20px; padding-top: 14px; border-top: 1px solid #263346; text-align: center; line-height: 1.6; }
     .footer a { color: #60a5fa; text-decoration: none; }
-    @media (max-width: 460px) { .stack-row, .hero-actions { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .stack-row, .hero-actions { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body>
-  <main class="card">
-    <span class="badge">UK-based · Open to roles &amp; projects</span>
-    <h1>PJ Longstaff</h1>
-    <p class="subtitle">Full-Stack Web Developer &amp; Automation Builder</p>
-    <p class="intro">I build clean, mobile-first web applications, automated WhatsApp chatbots, and custom workflow tools that save businesses time.</p>
-    <div class="hero-actions">
-      <a class="btn btn-whatsapp" href="#projects">View Projects</a>
-      <a class="btn btn-ghost" href="https://github.com/pjlongstaff05-pixel" target="_blank" rel="noopener">GitHub Profile ↗</a>
-    </div>
-    <div class="section-title" id="projects">Selected Projects</div>
-    <div class="grid">
-      <article class="box">
-        <strong>Stock &amp; Market Analysis Webpage</strong>
-        <p>Web interface for exploring market data, trends, and clean visual summaries across desktop and mobile.</p>
-        <div class="tags"><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">APIs</span></div>
-        <div class="project-links"><a href="https://github.com/pjlongstaff05-pixel" target="_blank" rel="noopener">Source Code ↗</a></div>
-      </article>
-      <article class="box">
-        <strong>WhatsApp &amp; Multi-Platform Chatbot Automation</strong>
-        <p>Automated auto-reply flows, FAQ handling, booking prompts, and lead capture built to cut manual admin.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Webhooks</span><span class="tag">Automation</span></div>
-        <div class="project-links">
-          <a href="https://github.com/pjlongstaff05-pixel" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="secondary" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27d%20like%20to%20see%20a%20chatbot%20demo." target="_blank" rel="noopener">Ask for Demo ↗</a>
-        </div>
-      </article>
-      <article class="box">
-        <strong>PJ Longstaff — Portfolio &amp; Services Site</strong>
-        <p>Zero-cost static site on GitHub Pages with mobile-first design, Open Graph tags, and instant WhatsApp quotes.</p>
-        <div class="tags"><span class="tag">HTML5</span><span class="tag">Responsive CSS</span><span class="tag">GitHub Pages</span></div>
-        <div class="project-links">
-          <a href="https://pjlongstaff05-pixel.github.io/pj-longstaff-site/" target="_blank" rel="noopener">Live Site ↗</a>
-          <a class="secondary" href="https://github.com/pjlongstaff05-pixel/pj-longstaff-site" target="_blank" rel="noopener">Repo ↗</a>
-        </div>
-      </article>
-    </div>
-    <div class="section-title">Tech Stack</div>
-    <div class="stack-row">
-      <div class="box"><strong>Front-End</strong><span>HTML5, CSS3, Responsive Design, JavaScript</span></div>
-      <div class="box"><strong>Back-End &amp; Automation</strong><span>Python, APIs, Webhooks, Chatbots, Git &amp; Termux</span></div>
-    </div>
-    <div class="section-title">What I Build</div>
-    <div class="grid">
-      <div class="box"><strong>Automated Chatbots</strong><span>WhatsApp &amp; multi-platform auto-replies, FAQs, booking flows, and lead capture.</span></div>
-      <div class="box"><strong>Website Building</strong><span>Clean, fast, mobile-ready landing pages, portfolios, and local business sites.</span></div>
-      <div class="box"><strong>Custom Workflow Programs</strong><span>Tailored scripts and tools to connect apps, sync data, and cut manual work.</span></div>
-    </div>
-    <div class="section-title">How It Works</div>
-    <div class="steps">
-      <div class="step"><b>1. Chat</b>Send what you need</div>
-      <div class="step"><b>2. Quote</b>Clear scope &amp; price</div>
-      <div class="step"><b>3. Build</b>Test &amp; hand over</div>
-    </div>
-    <div class="section-title">Quick Quote on WhatsApp</div>
-    <div class="chips">
-      <a class="chip" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20interested%20in%20an%20automated%20chatbot." target="_blank" rel="noopener">Chatbot Quote ↗</a>
-      <a class="chip" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20interested%20in%20a%20new%20website." target="_blank" rel="noopener">Website Quote ↗</a>
-      <a class="chip" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20interested%20in%20a%20custom%20workflow%20program." target="_blank" rel="noopener">Workflow Quote ↗</a>
-    </div>
-    <a class="btn btn-whatsapp" href="https://wa.me/447871472869" target="_blank" rel="noopener">Message on WhatsApp (+44 7871 472869)</a>
-    <a class="btn btn-email" href="mailto:pjlongstaff05@gmail.com">Email: pjlongstaff05@gmail.com</a>
-    <div class="section-title">FAQ</div>
-    <details><summary>How fast do you reply?</summary><p>Usually within 24 hours on WhatsApp or email.</p></details>
-    <details><summary>Do I own the website or code?</summary><p>Yes — once finished and paid, the site and custom code are handed over to you.</p></details>
-    <p class="footer">Newton Aycliffe, UK &amp; Remote<br /><a href="https://github.com/pjlongstaff05-pixel" target="_blank" rel="noopener">GitHub (@pjlongstaff05-pixel)</a></p>
-  </main>
-</body>
-</html>
 <body>
   <main class="card">
     <div class="topbar">
