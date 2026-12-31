@@ -100,9 +100,8 @@
     <div id="chart"></div>
   </div>
 
-  <p class="note" id="status">
-    Showing demo data. Paste a free Alpha Vantage API key above to pull delayed daily candles (key stays in your browser only and is never pushed to GitHub).
-  </p>
+  <p class="note" id="status" role="status">Showing synthetic demo data. Paste an Alpha Vantage API key to request delayed daily candles.</p>
+  <p class="note">Demo prices are synthetic and live data may be delayed. Your API key is sent directly to Alpha Vantage for the request and is not saved by this page. This chart is for demonstration only, not financial advice.</p>
 
   <script>
     const chartEl = document.getElementById("chart");

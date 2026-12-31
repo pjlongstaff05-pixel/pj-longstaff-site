@@ -29,6 +29,31 @@
     .box { background: #131c29; border: 1px solid #263346; border-radius: 12px; padding: 14px; }
     .box strong { display: block; font-size: .96rem; margin-bottom: 4px; color: #f8fafc; }
     .box p, .box span { color: #cbd5e1; font-size: .86rem; line-height: 1.45; }
+    .project-preview { height: 118px; overflow: hidden; position: relative; margin: -14px -14px 12px; padding: 12px; background: linear-gradient(135deg, #172638, #0d1520); border-bottom: 1px solid #263346; border-radius: 12px 12px 0 0; }
+    .preview-window { height: 100%; padding: 10px; border: 1px solid #334155; border-radius: 8px; background: #0d1520; box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+    .preview-head { display: flex; align-items: center; gap: 5px; margin-bottom: 9px; color: #94a3b8; font-size: .58rem; }
+    .preview-dot { width: 5px; height: 5px; border-radius: 50%; background: #475569; }
+    .preview-title { margin-left: 5px; }
+    .preview-chart { width: 100%; height: 56px; }
+    .preview-chat { display: grid; gap: 6px; justify-items: start; }
+    .preview-bubble { max-width: 82%; padding: 5px 8px; border-radius: 8px; background: #1a2433; color: #cbd5e1; font-size: .6rem; }
+    .preview-bubble.reply { justify-self: end; background: rgba(34,197,94,.18); color: #86efac; }
+    .preview-booking { display: grid; grid-template-columns: 1fr auto; gap: 6px; color: #cbd5e1; font-size: .6rem; }
+    .preview-booking div { padding: 5px 7px; border-radius: 5px; background: #1a2433; }
+    .preview-status { color: #fde047; }
+    .preview-flow { display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 57px; }
+    .preview-node { padding: 7px 5px; border: 1px solid #334155; border-radius: 6px; color: #cbd5e1; font-size: .58rem; text-align: center; }
+    .preview-arrow { color: #4ade80; font-size: .75rem; }
+    .demo-note { display: block; margin-top: 8px; color: #94a3b8 !important; font-size: .75rem !important; }
+    .service-card { display: flex; flex-direction: column; }
+    .service-list { padding-left: 18px; margin-top: 8px; color: #cbd5e1; font-size: .84rem; line-height: 1.45; }
+    .service-list li + li { margin-top: 5px; }
+    .service-card .project-links { margin-top: auto; padding-top: 12px; }
+    .inquiry-card { margin-top: 16px; padding: 18px; border: 1px solid #2d6847; border-radius: 12px; background: linear-gradient(135deg, rgba(34,197,94,.12), #131c29 65%); }
+    .inquiry-card h2 { color: #f8fafc; font-size: 1.05rem; margin-bottom: 6px; }
+    .inquiry-card p { color: #cbd5e1; font-size: .88rem; line-height: 1.5; }
+    .inquiry-card .btn { margin: 12px 0 6px; }
+    .inquiry-email { color: #93c5fd; font-size: .82rem; text-decoration: none; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .tag { background: rgba(59,130,246,.14); color: #93c5fd; border: 1px solid rgba(59,130,246,.28); font-size: .74rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
     .project-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: .83rem; font-weight: 600; }
@@ -61,27 +86,41 @@
     </div>
     <p class="name-line">PJ Longstaff</p>
     <p class="subtitle">Full-Stack Web Developer &amp; Automation Builder</p>
-    <p class="intro">Need fewer manual hours, faster replies, or a site that actually converts? I build fast web apps, WhatsApp chatbots, and custom automations—with clear scope and zero agency bloat.</p>
+    <p class="intro">Want to make it easier for customers to reach you—or spend less time on repetitive admin? I build mobile-ready websites, task-focused AI agents, chatbots, and custom automations, scoped around what you actually need.</p>
     <div class="trust-strip" aria-label="Highlights">
       <span class="trust-pill">⚡ Replies within 24h</span>
       <span class="trust-pill">📱 Mobile-first</span>
       <span class="trust-pill">🔑 You own the code</span>
     </div>
     <div class="hero-actions">
-      <a class="btn btn-whatsapp" href="#projects">Explore My Work</a>
-      <a class="btn btn-ghost" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27d%20like%20to%20chat%20about%20a%20project." target="_blank" rel="noopener">Start a Chat ↗</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27d%20like%20to%20discuss%20a%20project.%20What%20details%20would%20help%20you%20provide%20a%20quote%3F" target="_blank" rel="noopener">Tell me about your project ↗</a>
+      <a class="btn btn-ghost" href="#projects">Explore projects</a>
     </div>
     <div class="section-title" id="projects">Selected Projects</div>
     <div class="grid">
       <article class="box">
+        <div class="project-preview" aria-hidden="true">
+          <div class="preview-window">
+            <div class="preview-head"><i class="preview-dot"></i><i class="preview-dot"></i><i class="preview-dot"></i><span class="preview-title">Market overview · AAPL</span></div>
+            <svg class="preview-chart" viewBox="0 0 300 56" preserveAspectRatio="none"><path d="M0 43 C18 38 24 48 42 35 S69 38 84 26 S113 36 129 23 S155 30 173 17 S199 26 215 14 S241 22 257 10 S281 19 300 5" fill="none" stroke="#4ade80" stroke-width="2"/><path d="M0 50 C35 45 52 42 80 38 S126 31 155 28 S207 22 236 19 S274 14 300 12" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 3"/></svg>
+          </div>
+        </div>
         <strong>Stock &amp; Market Analysis Webpage</strong>
         <p>Web interface built for exploring market data, trends, and clean visual summaries across desktop and mobile.</p>
+        <span class="demo-note">Preview illustration · sample figures are synthetic; live data may be delayed.</span>
         <div class="tags"><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">APIs</span></div>
         <div class="project-links"><a href="stocks.html">Live Demo ↗</a><a class="secondary" href="https://github.com/pjlongstaff05-pixel/pj-longstaff-site/blob/main/stocks.html" target="_blank" rel="noopener">Source Code ↗</a></div>
       </article>
       <article class="box">
+        <div class="project-preview" aria-hidden="true">
+          <div class="preview-window">
+            <div class="preview-head"><i class="preview-dot"></i><i class="preview-dot"></i><i class="preview-dot"></i><span class="preview-title">PJL · Chat demo</span></div>
+            <div class="preview-chat"><span class="preview-bubble">Can I get a website quote?</span><span class="preview-bubble reply">Sure — tell me a little about your project.</span></div>
+          </div>
+        </div>
         <strong>WhatsApp &amp; Multi-Platform Chatbot Automation</strong>
         <p>Automated auto-reply flows, FAQ handling, booking prompts, and lead capture built to cut manual admin.</p>
+        <span class="demo-note">Preview illustration · simulated chat; messages aren’t sent to WhatsApp.</span>
         <div class="tags"><span class="tag">Python</span><span class="tag">Webhooks</span><span class="tag">Automation</span></div>
         <div class="project-links">
           <a href="chatbot.html">Live Demo ↗</a>
@@ -89,18 +128,38 @@
         </div>
       </article>
       <article class="box">
+        <div class="project-preview" aria-hidden="true">
+          <div class="preview-window">
+            <div class="preview-head"><i class="preview-dot"></i><i class="preview-dot"></i><i class="preview-dot"></i><span class="preview-title">Bookings · Mini-CRM</span></div>
+            <div class="preview-booking"><div>Northgate Dental</div><div class="preview-status">Confirmed</div><div>Aycliffe Roasters</div><div>Pending</div></div>
+          </div>
+        </div>
         <strong>Client Booking &amp; Mini-CRM</strong>
         <p>Persistent booking queue with status transitions, status filters, and one-click CSV export.</p>
+        <span class="demo-note">Preview illustration · demo records stay in this browser only.</span>
         <div class="tags"><span class="tag">CRUD</span><span class="tag">LocalStorage</span><span class="tag">CSV Export</span></div>
         <div class="project-links"><a href="booking.html">Live Demo ↗</a></div>
       </article>
       <article class="box">
+        <div class="project-preview" aria-hidden="true">
+          <div class="preview-window">
+            <div class="preview-head"><i class="preview-dot"></i><i class="preview-dot"></i><i class="preview-dot"></i><span class="preview-title">Rule runner</span></div>
+            <div class="preview-flow"><span class="preview-node">Trigger</span><span class="preview-arrow">→</span><span class="preview-node">Filter</span><span class="preview-arrow">→</span><span class="preview-node">Action</span></div>
+          </div>
+        </div>
         <strong>Workflow Automation Rule Runner</strong>
         <p>Interactive Trigger → Filter → Action simulator with toggleable rules, custom rule builder, and execution log.</p>
+        <span class="demo-note">Preview illustration · simulator only; no external actions are triggered.</span>
         <div class="tags"><span class="tag">Webhooks</span><span class="tag">Rule Engine</span><span class="tag">JavaScript</span></div>
         <div class="project-links"><a href="workflow.html">Live Demo ↗</a></div>
       </article>
       <article class="box">
+        <div class="project-preview" aria-hidden="true">
+          <div class="preview-window">
+            <div class="preview-head"><i class="preview-dot"></i><i class="preview-dot"></i><i class="preview-dot"></i><span class="preview-title">PJL · Portfolio</span></div>
+            <div class="preview-booking"><div>Websites</div><div class="preview-status">Available</div><div>Automation</div><div>UK · Remote</div></div>
+          </div>
+        </div>
         <strong>PJL — Portfolio &amp; Services Site</strong>
         <p>Zero-cost static site on GitHub Pages with mobile-first design, Open Graph tags, and instant WhatsApp quotes.</p>
         <div class="tags"><span class="tag">HTML5</span><span class="tag">Responsive CSS</span><span class="tag">GitHub Pages</span></div>
@@ -115,12 +174,56 @@
       <div class="box"><strong>Front-End</strong><span>HTML5, CSS3, Responsive Design, JavaScript</span></div>
       <div class="box"><strong>Back-End &amp; Automation</strong><span>Python, APIs, Webhooks, Chatbots, Git &amp; Termux</span></div>
     </div>
-    <div class="section-title">What I Build</div>
+    <div class="section-title">Services</div>
+    <p class="intro">Clear, practical builds for small businesses. We’ll agree the scope, deliverables, and any third-party costs before work begins.</p>
     <div class="grid">
-      <div class="box"><strong>Automated Chatbots</strong><span>WhatsApp &amp; multi-platform auto-replies, FAQs, booking flows, and lead capture.</span></div>
-      <div class="box"><strong>Website Building</strong><span>Clean, fast, mobile-ready landing pages, portfolios, and local business sites.</span></div>
-      <div class="box"><strong>Custom Workflow Programs</strong><span>Tailored scripts and tools to connect apps, sync data, and cut manual work.</span></div>
+      <article class="box service-card">
+        <strong>Website Refresh</strong>
+        <p>A clean, mobile-friendly site that makes your services easy to understand and contact.</p>
+        <ul class="service-list">
+          <li>Responsive pages and clear calls to action</li>
+          <li>Basic on-page SEO and accessibility checks</li>
+          <li>Tested handover with your code</li>
+        </ul>
+        <div class="project-links"><a href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20interested%20in%20a%20website%20refresh." target="_blank" rel="noopener">Ask about a website refresh ↗</a></div>
+      </article>
+      <article class="box service-card">
+        <strong>Enquiry &amp; Booking Setup</strong>
+        <p>Make it easier for customers to request a quote or book a service.</p>
+        <ul class="service-list">
+          <li>Contact or booking form tailored to your needs</li>
+          <li>Route requests to an agreed email, calendar, or spreadsheet</li>
+          <li>Test the flow and hand it over ready to use</li>
+        </ul>
+        <div class="project-links"><a href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20interested%20in%20enquiry%20or%20booking%20setup." target="_blank" rel="noopener">Ask about booking setup ↗</a></div>
+      </article>
+      <article class="box service-card">
+        <strong>Workflow Integrations</strong>
+        <p>Connect the tools you already use to cut down repetitive admin.</p>
+        <ul class="service-list">
+          <li>Link forms, spreadsheets, email, and supported apps</li>
+          <li>Automate agreed steps using available APIs or webhooks</li>
+          <li>Test the workflow and document the handover</li>
+        </ul>
+        <div class="project-links"><a href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20interested%20in%20workflow%20integrations." target="_blank" rel="noopener">Ask about an integration ↗</a></div>
+      </article>
+      <article class="box service-card">
+        <strong>Custom AI Agents</strong>
+        <p>Task-focused AI assistants designed around a specific business process, with clear limits and a human handoff when needed.</p>
+        <ul class="service-list">
+          <li>Define the task, approved information, and boundaries</li>
+          <li>Connect agreed tools or APIs where suitable</li>
+          <li>Test realistic cases and document how to use it</li>
+        </ul>
+        <div class="project-links"><a href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20interested%20in%20building%20a%20custom%20AI%20agent." target="_blank" rel="noopener">Ask about an AI agent ↗</a></div>
+      </article>
     </div>
+    <aside class="inquiry-card" aria-labelledby="inquiry-title">
+      <h2 id="inquiry-title">Not sure what you need yet?</h2>
+      <p>A rough idea is enough. Tell me what you’d like to improve, and we can work out a practical next step and clear scope—no pressure.</p>
+      <a class="btn btn-whatsapp" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20not%20sure%20which%20service%20I%20need.%20Could%20I%20describe%20what%20I%27m%20trying%20to%20improve%3F" target="_blank" rel="noopener">Talk through an idea ↗</a>
+      <a class="inquiry-email" href="mailto:pjlongstaff05@gmail.com?subject=Project%20enquiry">Prefer email? Send a project enquiry</a>
+    </aside>
     <div class="section-title">How It Works</div>
     <div class="steps">
       <div class="step"><b>1. Chat</b>Send what you need</div>
@@ -134,11 +237,12 @@
       <a class="chip" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%27m%20interested%20in%20a%20custom%20workflow%20program." target="_blank" rel="noopener">Workflow Quote ↗</a>
     </div>
     <a class="btn btn-whatsapp" href="https://wa.me/447871472869" target="_blank" rel="noopener">Message on WhatsApp (+44 7871 472869)</a>
+    <a class="btn btn-ghost" href="tel:+447871472869">Call PJ: +44 7871 472869</a>
     <a class="btn btn-email" href="mailto:pjlongstaff05@gmail.com">Email: pjlongstaff05@gmail.com</a>
     <div class="section-title">FAQ</div>
     <details><summary>How fast do you reply?</summary><p>Usually within 24 hours on WhatsApp or email.</p></details>
     <details><summary>Do I own the website or code?</summary><p>Yes — once finished and paid, the site and custom code are handed over to you.</p></details>
-    <p class="footer">Newton Aycliffe, UK &amp; Remote<br /><a href="https://github.com/pjlongstaff05-pixel" target="_blank" rel="noopener">GitHub (@pjlongstaff05-pixel)</a></p>
+    <p class="footer">Hartlepool, UK &amp; Remote<br /><a href="https://github.com/pjlongstaff05-pixel" target="_blank" rel="noopener">GitHub (@pjlongstaff05-pixel)</a></p>
   </main>
 </body>
 </html>

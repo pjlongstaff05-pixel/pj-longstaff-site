@@ -57,7 +57,7 @@
           <button class="mode-btn" id="modeAgent" type="button">Live Agent</button>
         </div>
       </div>
-      <p class="sub">Test automated FAQ routing, switch to Live Agent mode to send canned or custom replies, and inspect the webhook log.</p>
+      <p class="sub">Test simulated FAQ routing, switch to Live Agent mode to preview replies, and inspect the sample webhook log. Messages and captured leads stay in this page only and aren’t sent to WhatsApp or PJ.</p>
       <div class="status-bar">
         <div id="statusText"><span class="dot"></span>Bot active · Ready for instant handoff</div>
         <a class="wa-link" href="https://wa.me/447871472869?text=Hi%20PJ%2C%20I%20tested%20your%20live%20chat%20demo." target="_blank" rel="noopener">Real WhatsApp ↗</a>
@@ -150,7 +150,7 @@
         intent = "lead_captured";
         leads.unshift({ contact: emailMatch[0], note: msg, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
         leadsEl.innerHTML = leads.map(l => `<div class="lead-row"><b>${escapeHtml(l.contact)}</b> · ${l.time}<br>${escapeHtml(l.note)}</div>`).join("");
-        reply = `Logged ${emailMatch[0]} into the lead queue. PJ typically replies within 24 hours.`;
+        reply = `Added ${emailMatch[0]} to this page's temporary demo lead list. Nothing was sent to PJ.`;
       } else if (lower.includes("website") || lower.includes("quote")) {
         intent = "website_quote";
         reply = "Landing pages and portfolios usually ship fast on static or full-stack setups. Drop your email here to log a quote request.";
